@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Исторический квиз (10 класс)</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+  #quiz-container {
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    width: 400px;
+    text-align: center;
+  }
+  h2 { margin-bottom: 20px; }
+  button {
+    display: block;
+    margin: 10px auto;
+    padding: 10px 20px;
+    width: 80%;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  .correct { background-color: #4caf50; color: white; }
+  .wrong { background-color: #f44336; color: white; }
+</style>
+</head>
+<body>
+
+<div id="quiz-container">
+  <h2 id="question">Вопрос будет здесь</h2>
+  <div id="options"></div>
+  <p id="score">Очки: 0</p>
+</div>
+
+<script>
+const questions = [
+  { question: "Когда началась Первая мировая война?", options: ["1912", "1914", "1916"], answer: "1914" },
+  { question: "Какой документ завершил Тридцатилетнюю войну?", options: ["Вестфальский мир", "Версальский договор", "Билль о правах"], answer: "Вестфальский мир" },
+  { question: "Кто возглавил революцию во Франции в 1789 году?", options: ["Робеспьер", "Наполеон", "Луи XVI"], answer: "Робеспьер" },
+  { question: "Когда была принята Конституция США?", options: ["1776", "1787", "1791"], answer: "1787" },
+  { question: "Какое событие стало началом Великой французской революции?", options: ["Взятие Бастилии", "Свержение Наполеона", "Созыв Генеральных штатов"], answer: "Взятие Бастилии" },
+  { question: "Кто был лидером СССР во время Второй мировой войны?", options: ["Ленин", "Сталин", "Хрущёв"], answer: "Сталин" },
+  { question: "Когда произошло падение Берлинской стены?", options: ["1987", "1989", "1991"], answer: "1989" },
+  { question: "Кто открыл Америку в 1492 году?", options: ["Магеллан", "Колумб", "Васко да Гама"], answer: "Колумб" },
+  { question: "Какой договор завершил Первую мировую войну?", options: ["Вестфальский", "Версальский", "Ялтинский"], answer: "Версальский" },
+  { question: "Когда была основана Лига Наций?", options: ["1919", "1920", "1925"], answer: "1920" }
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+function showQuestion() {
+  const q = questions[currentQuestion];
+  document.getElementById('question').textContent = q.question;
+  const optionsDiv = document.getElementById('options');
+  optionsDiv.innerHTML = '';
+  q.options.forEach(option => {
+    const btn = document.createElement('button');
+    btn.textContent = option;
+    btn.onclick = () => checkAnswer(option, btn);
+    optionsDiv.appendChild(btn);
+  });
+}
+
+function checkAnswer(option, btn) {
+  if(option === questions[currentQuestion].answer) {
+    btn.classList.add('correct');
+    score += 10;
+  } else {
+    btn.classList.add('wrong');
+  }
+  document.getElementById('score').textContent = `Очки: ${score}`;
+  setTimeout(() => {
+    currentQuestion++;
+    if(currentQuestion < questions.length) {
+      showQuestion();
+    } else {
+      document.getElementById('quiz-container').innerHTML = `<h2>Игра окончена!</h2><p>Ваши очки: ${score}</p>`;
+    }
+  }, 1000);
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>
